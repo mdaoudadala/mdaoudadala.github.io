@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-12T12:49:48.853Z",
+        "reason": "Claude, from rendered screenshots at 1440: h1 84px, h2 ~56px, h3 25px, body 16px (steps 1.5x and 2.2x); sizes come from clamp() tokens in css/tokens.css that the static scan does not resolve"
+      }
+    ]
+  }
+}

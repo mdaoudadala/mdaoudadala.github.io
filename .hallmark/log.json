@@ -1,0 +1,31 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "Index-First",
+  "theme": "almanac",
+  "axes": "mid/grotesk-sans/chromatic-magenta",
+  "hero": "Ledge",
+  "nav": "folio bar",
+  "footer": "letter close",
+  "imagery": "user portrait",
+  "photos": 0,
+  "entry": "none",
+  "fingerprint": "index-first/ledge/folio/letter",
+  "sections": [
+   "hero",
+   "split",
+   "sheet-table",
+   "ink-band",
+   "index",
+   "table",
+   "rows",
+   "band"
+  ],
+  "signature": "career set as a printed table on the sheet",
+  "waived": [],
+  "prompt": "personal résumé site for a senior data engineer with a PhD in economics",
+  "date": "2026-12-12"
+ }
+]
