@@ -1,29 +1,40 @@
-/*
- * Moustapha Daouda Dala: page scripts.
- * Almanac keeps still: nothing animates on scroll. This marks the section in
- * view in the sticky folio bar and powers the "Copy address" buttons.
- */
 document.addEventListener('DOMContentLoaded', () => {
-    // Mark the folio link for the section currently in view
-    const links = Array.from(document.querySelectorAll('.folio__nav a[href^="#"]'));
-    const targets = links
-        .map((link) => document.querySelector(link.getAttribute('href')))
-        .filter(Boolean);
+    const menu = document.querySelector('.menu');
+    const header = document.querySelector('.folio');
+    const links = Array.from(header.querySelectorAll('nav a'));
+    const targets = links.map(link => document.querySelector(link.hash));
+    const closeMenu = () => menu.setAttribute('aria-expanded', 'false');
 
-    if ('IntersectionObserver' in window && targets.length) {
-        const setCurrent = (id) => {
-            links.forEach((link) => {
-                if (link.getAttribute('href') === `#${id}`) link.setAttribute('aria-current', 'true');
-                else link.removeAttribute('aria-current');
-            });
-        };
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) setCurrent(entry.target.id);
-            });
-        }, { rootMargin: '-30% 0px -60% 0px' });
-        targets.forEach((target) => observer.observe(target));
+    menu.hidden = false;
+    menu.addEventListener('click', () => {
+        menu.setAttribute('aria-expanded', menu.getAttribute('aria-expanded') !== 'true');
+    });
+    document.addEventListener('click', event => {
+        if (!menu.contains(event.target)) closeMenu();
+    });
+    header.addEventListener('focusout', event => {
+        if (event.relatedTarget && !header.contains(event.relatedTarget)) closeMenu();
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+            closeMenu();
+            menu.focus();
+        }
+    });
+
+    // Keep the last section active even when it is shorter than the viewport.
+    function markSection() {
+        const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+        const current = bottom ? targets.at(-1) : targets.findLast(section =>
+            section.getBoundingClientRect().top <= header.offsetHeight + 40);
+        links.forEach((link, index) => {
+            if (targets[index] === current) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+        });
     }
+    window.addEventListener('scroll', markSection, { passive: true });
+    window.addEventListener('resize', markSection);
+    markSection();
 
     // Copy the email address, for visitors without a desktop mail client
     if (navigator.clipboard && window.isSecureContext) {
